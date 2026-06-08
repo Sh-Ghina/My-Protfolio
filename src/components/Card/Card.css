@@ -1,0 +1,67 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.card-image {
+
+    border-radius: 10px;
+    object-fit: contain;
+
+}
+
+.card-title {
+    font-size: 18px;
+
+    margin-bottom: 5px;
+
+}
+
+.card-technologies {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 8px;
+
+}
+
+.card-tags {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.card-icon {
+
+    color: #0C96E2;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.card-icon:hover {
+    color: #007bb5;
+}
+.total-card{
+   padding-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap:20px;
+}
+
+@media screen and (max-width:1024px) {
+    .card-icon {
+        width: 40px;
+        height: 45px;
+    }
+}
