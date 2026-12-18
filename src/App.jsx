@@ -1,126 +1,67 @@
-import { createContext, useState } from 'react'
-import './App.css'
-import { } from 'react-icons'
-import NavBar from './components/NavBar/NavBar'
-import { ThemeProvider } from "./components/NavBar/ThemeContext.jsx";
 import { Routes, Route } from 'react-router-dom'
-
+import NavBar from './components/NavBar/NavBar'
+import { ThemeProvider } from './components/NavBar/ThemeContext.jsx'
 import Hero from './components/Hero/Hero'
 import AboutMeSection from './components/AboutMeSection/AboutMeSection.jsx'
-import img from '/assets/images/Lines.svg'
-import ExperienceSection from './components/ExperienceSection/ExperienceSection';
-import TryMeSection from './components/ExperienceSection/TryMeSection.jsx';
-import ContactSection from './components/ContactSection/ContactSection';
-import Footer from './components/Footer/Footer';
+import ExperienceSection from './components/ExperienceSection/ExperienceSection'
+import ContactSection from './components/ContactSection/ContactSection'
+import Footer from './components/Footer/Footer'
+import ProjectSection from './components/ProjectSection/ProjectSection.jsx'
+import ProjectDetails from './pages/ProjectDetails.jsx'
+import { projects } from './data/projects.js'
+import { MdOutlineMail } from 'react-icons/md'
+import { FaPhoneAlt, FaFacebookF, FaLinkedinIn, FaInstagram } from 'react-icons/fa'
+import { FaXTwitter } from 'react-icons/fa6'
+import { IoLocationOutline } from 'react-icons/io5'
 
-// icons mood
-import { MdOutlineMail } from "react-icons/md";
-import { FaPhoneAlt } from 'react-icons/fa';
-import { IoLocationOutline } from 'react-icons/io5';
-import { FaFacebookF } from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
-import { FaLinkedinIn } from "react-icons/fa";
-import { FaInstagram } from "react-icons/fa";
-import ProjectSection from './components/ProjectSection/ProjectSection.jsx';
+const navItems = [
+  { href: '#home', content: 'Home' }, { href: '#about', content: 'About me' },
+  { href: '#education', content: 'Education' }, { href: '#projects', content: 'Projects' },
+  { href: '#contact', content: 'Contact' },
+]
+const detailNavItems = navItems.map((item) => ({ ...item, href: `/${item.href}` }))
+const skills = ['Java & C++', 'HTML / CSS', 'JavaScript', 'React.js / Vite', 'Flutter / Dart', 'RESTful APIs', 'Zustand / Redux', 'Provider', 'Git & GitHub'].map(title => ({ title }))
+const contactBar = [
+  { icon: <FaPhoneAlt />, contactType: 'Call me', contactInfo: '+963 969 139 520' },
+  { icon: <MdOutlineMail />, contactType: 'Email me', contactInfo: 'shghina89@gmail.com' },
+  { icon: <IoLocationOutline />, contactType: 'Location', contactInfo: 'Damascus, Syria' },
+]
+const experiences = [
+  { h2: 'BSc Computer Engineering | Damascus University', p: 'Bachelor of Computer Engineering student, 2023–2028. Currently in the fourth year.' },
+  { h2: 'Frontend Development Course | Vica Web Solution', p: 'Completed frontend development training, 2024–2025.' },
+  { h2: 'Volunteer Staff | ICPC', p: 'Supported event organization and coordination for the Damascus and Syria Collegiate Programming Contest, 2025–2026.' },
+  { h2: 'Volunteer Coach | Robotics Club', p: 'Contribute to robotics projects and guide students through robotics projects and competitions, 2025–present.' },
+  { h2: 'Board Member & Video Editor | RBCs Team', p: 'Coordinate with students, organize activities, and represent second-year students, 2024–present.' },
+  { h2: 'Volunteer | AWS UG Damascus', p: 'Help organize and coordinate AWS User Group events and activities in Syria, 2026–present.' },
+]
+const socialMedia = [
+  { icon: <FaFacebookF />, link: 'https://www.facebook.com/share/15UJRr5gbJ/' },
+  { icon: <FaXTwitter />, link: 'https://github.com/Sh-Ghina' },
+  { icon: <FaLinkedinIn />, link: 'https://www.linkedin.com/in/ghina-sheha-baba01333' },
+  { icon: <FaInstagram />, link: 'https://www.instagram.com/shghina89/' },
+]
 
+function HomePage() {
+  return <>
+    <NavBar logo="Ghina Sheha" navItems={navItems} />
+    <main>
+      <Hero image="/assets/images/Lines.svg" title="I'm Ghina," caption="Fourth-year Computer Engineering student and Front-End Developer with hands-on experience building responsive web apps, administrative dashboards, and mobile applications." btn="Download CV" />
+      <AboutMeSection image="/assets/images/Group section.svg" SectionTitle="I'm Ghina Sheha" description="I'm a Computer Engineering student at Damascus University with practical experience in Front-End Development, mobile application development, and software engineering. I build responsive web applications, administrative dashboards, and mobile experiences. I speak Arabic and English." Skills={skills} />
+      <ExperienceSection Experiences={experiences} />
+      <ProjectSection projects={projects} />
+      <ContactSection ContactBar={contactBar} />
+    </main>
+    <Footer SoialMedia={socialMedia} />
+  </>
+}
 
 function App() {
-
-  const navItems = [
-    { href: "#home", content: "Home" },
-    { href: "#about", content: "About me" },
-    { href: "#education", content: "Education" },
-    { href: "#projects", content: "Projects" },
-    { href: "#contact", content: "Contact" }
-  ];
-  const skills = [{
-    title: " HTML5 ",
-    img: '/assets/images/rate.svg'
-
-  },
-  {
-    title: " CSS 3",
-    img: '/assets/images/rate.svg'
-
-  },
-  {
-    title: " JavaScript ",
-    img: '/assets/images/rate.svg'
-
-  },
-  {
-    title: " React ",
-    img: '/assets/images/rate.svg'
-
-  },
-  ]
-  const ContactBar = [
-    {
-      icon: <FaPhoneAlt />,
-      contactType: "Call Me",
-      contactInfo: "+963 969 139 520 "
-    },
-    {
-      icon: <MdOutlineMail />,
-      contactType: "Email Me",
-      contactInfo: " shghina89@gmail.com "
-    },
-    {
-      icon: <IoLocationOutline />,
-      contactType: "Address",
-      contactInfo: " Damascuse-Syria "
-    }
-  ]
-  const Experiences = [{
-    h2: "Arduino experience ",
-    p: "I did many projects with Arduino like Target practice game : a project that aims to develop shooting skills through a game "
-  },
-  {
-    h2: "Frontend Developer",
-    p: "after i learned react.js , i did this protfolio as final project to graduate from training in vica web solution  "
-  }
-  ]
-  const SoialMedia = [{
-    icon: <FaFacebookF />,
-    link: "https://www.facebook.com/share/15UJRr5gbJ/"
-  },
-  {
-    icon: <FaXTwitter />,
-    link: "#" // لا املك حساب X حاليا 
-  },
-  {
-    icon: <FaLinkedinIn />,
-    link: "https://www.linkedin.com/in/ghina-sheha-baba01333?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
-  },
-  {
-    icon: <FaInstagram />,
-    link: "https://www.instagram.com/shghina89/profilecard/?igsh=NnBubWprdGJsazVo"
-  }
-  ]
-  return (
-    <>
-      <div className='generalDiv'>
-        <ThemeProvider>
-          <NavBar logo="Ghina Sheha" navItems={navItems} />
-          <Hero image={img} title="HEY! I’m Ghina, Frontend Developer" caption="I'm frontend developer specializing in creating web applications,
-          I work as a freelancer with strong passion for Front-End
-          Development, skilled in React.js, HTML, CSS,
-          and JavaScript " btn="Download CV" />
-          <AboutMeSection image="/assets/images/Group section.svg"
-            SectionTitle="About Me" description="I'm ghina , student at Damascuse University , Faculty of Information Technology Engineering where i am learning many technologies and programming skills like learing  js , react.js to become a frontend developer and i have done many training projects that simulate real projects  
-            in addition , I have learned about Arduino and Raspberry pi and done many projects " Skills={skills} />
-          <ExperienceSection Experiences={Experiences} />
-          <TryMeSection />
-          <ProjectSection />
-          <ContactSection ContactBar={ContactBar} />
-          <Footer SoialMedia={SoialMedia} />
-        </ThemeProvider>
-      </div>
-    </>
-  )
+  return <ThemeProvider>
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/projects/:slug" element={<><NavBar logo="Ghina Sheha" navItems={detailNavItems} isHome={false} /><ProjectDetails projects={projects} /></>} />
+    </Routes>
+  </ThemeProvider>
 }
 
 export default App
-
-
-

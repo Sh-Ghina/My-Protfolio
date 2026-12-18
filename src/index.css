@@ -1,1 +1,46 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --color-brand: #172554;
+  --color-lavender: #c4b5fd;
+  --color-sky-soft: #bae6fd;
+  --color-peach: #ffd6c9;
+  --color-ink: #252a34;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --page: #fafaf7;
+  --surface: #ffffff;
+  --text: #252a34;
+  --muted: #596273;
+  --border: #e6e7eb;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --page: #111827;
+  --surface: #1e293b;
+  --text: #f8fafc;
+  --muted: #cbd5e1;
+  --border: #334155;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  min-width: 320px;
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+h1, h2, h3, h4 { font-family: var(--font-heading); }
+* { box-sizing: border-box; }
+::selection { background: #c4b5fd; color: #172554; }
+:focus-visible { outline: 2px solid #172554; outline-offset: 3px; }

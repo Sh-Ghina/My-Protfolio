@@ -7,8 +7,10 @@ export function ThemeProvider({ children }) {
 
   useEffect(() => {
     if (theme === "dark") {
+      document.documentElement.classList.add("dark");
       document.body.classList.add("dark-mode");
     } else {
+      document.documentElement.classList.remove("dark");
       document.body.classList.remove("dark-mode");
     }
     localStorage.setItem("theme", theme);
