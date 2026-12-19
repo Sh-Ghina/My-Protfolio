@@ -18,6 +18,7 @@
   --text: #252a34;
   --muted: #596273;
   --border: #e6e7eb;
+  --heading: #172554;
 }
 
 :root.dark {
@@ -27,6 +28,7 @@
   --text: #f8fafc;
   --muted: #cbd5e1;
   --border: #334155;
+  --heading: #38bdf8;
 }
 
 html { scroll-behavior: smooth; }
@@ -41,6 +43,8 @@ body {
   transition: background-color 200ms ease, color 200ms ease;
 }
 h1, h2, h3, h4 { font-family: var(--font-heading); }
+h1.font-bold, h2.font-bold, h3.font-bold, h4.font-bold,
+h5.font-bold, h6.font-bold { color: var(--heading); }
 * { box-sizing: border-box; }
 ::selection { background: #c4b5fd; color: #172554; }
 :focus-visible { outline: 2px solid #172554; outline-offset: 3px; }
